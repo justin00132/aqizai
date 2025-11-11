@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小李的個人介紹頁</title>
+  <style>
+    /* === 全域樣式 === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(270deg, #0f172a, #1e293b, #0ea5e9);
+      background-size: 600% 600%;
+      animation: bgMove 18s ease infinite;
+      color: #f1f5f9;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* === 背景漸層動畫 === */
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === 星空粒子層 === */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stars span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* === 導覽列 === */
+    header {
+      background-color: rgba(30, 41, 59, 0.85);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      backdrop-filter: blur(6px);
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #facc15;
+    }
+
+    /* === 主視覺區 === */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === 大頭照 === */
+    .hero img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56,189,248,0.5);
+      margin-bottom: 1rem;
+      transition: transform 0.4s ease;
+    }
+
+    .hero img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+    }
+
+    /* === 卡片區 === */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      z-index: 2;
+      position: relative;
+    }
+
+    .card {
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 1s, transform 1s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #38bdf8;
+    }
+
+    /* === 頁尾 === */
+    footer {
+      background-color: rgba(30, 41, 59, 0.9);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      backdrop-filter: blur(5px);
+      z-index: 2;
+      position: relative;
+    }
+
+    /* === 返回頂端按鈕 === */
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #38bdf8;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s, opacity 0.3s;
+      display: none;
+      z-index: 5;
+    }
+
+    #topBtn:hover {
+      transform: scale(1.2);
+      background-color: #0ea5e9;
+    }
+
+    /* === RWD 響應式 === */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        flex-direction: column;
+        margin-top: 1rem;
+      }
+
+      nav ul li {
+        margin: 0.5rem 0;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 星空背景 -->
+  <div class="stars"></div>
+
+  <!-- 導覽列 -->
+  <header>
+    <h1>小李的個人網站</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#works">作品</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 主視覺 -->
+  <section class="hero" id="about">
+    <!-- 個人大頭照（可換成自己的圖片路徑） -->
+    <img src="https://i.imgur.com/1Q9Z1ZC.png" alt="個人大頭照" />
+    <h2>嗨！我是小李 🌟</h2>
+    <p>資訊管理系學生｜熱愛創作與學習的前端開發愛好者 🚀</p>
+  </section>
+
+  <!-- 卡片區 -->
+  <section class="cards" id="skills">
+    <div class="card">
+      <h3>💻 程式技能</h3>
+      <p>熟悉 HTML、CSS、JavaScript，能製作響應式網站。</p>
+    </div>
+    <div class="card">
+      <h3>🎨 設計能力</h3>
+      <p>具備 UI/UX 設計概念，熟悉 Figma 與 Canva。</p>
+    </div>
+    <div class="card">
+      <h3>📊 專案經驗</h3>
+      <p>曾參與校內專案，負責資料庫與介面設計整合。</p>
+    </div>
+    <div class="card">
+      <h3>📚 學習興趣</h3>
+      <p>目前持續進修 JavaScript 與前端框架 React。</p>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>© 2025 小李的個人網站 | Designed with ✨ & 💻</p>
+  </footer>
+
+  <!-- 返回頂部按鈕 -->
+  <button id="topBtn" title="回到頂端">↑</button>
+
+  <!-- === JS：星空 + 滾動動畫 + 回頂端功能 === -->
+  <script>
+    // 星空粒子生成
+    const starsContainer = document.querySelector(".stars");
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement("span");
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = 1 + Math.random() * 3 + "s";
+      star.style.width = star.style.height = Math.random() * 3 + "px";
+      starsContainer.appendChild(star);
+    }
+
+    // 滾動淡入效果
+    const cards = document.querySelectorAll(".card");
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < windowHeight - 100) card.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // 回到頂端按鈕
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function() {
+      if (document.documentElement.scrollTop > 200) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    topBtn.onclick = function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  </script>
+
+</body>
+</html>
